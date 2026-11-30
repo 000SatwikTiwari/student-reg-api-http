@@ -5,6 +5,17 @@ let student = {};
 
 const server = http.createServer((req, res) => {
 
+     // CORS headers
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+    // Handle preflight request
+    if (req.method === "OPTIONS") {
+        res.writeHead(204);
+        return res.end();
+    }
+
     if (req.url === '/reg' && req.method === 'POST') {
 
         let body = '';
