@@ -1,0 +1,13 @@
+{
+  "name": "coremodules",
+  "version": "1.0.0",
+  "description": "",
+  "main": "Student_Search_API.js",
+ "scripts": {
+  "start": "node Student_Search_API.js"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}
