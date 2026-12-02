@@ -55,50 +55,32 @@ const server = http.createServer((req, res) => {
         });
     }
 
-    else if (req.url === '/data' && req.method === 'GET') {
+  
+else if (req.url.startsWith('/data') && req.method === 'GET') {
 
-        let body = '';
+    const url = new URL(req.url, `http://${req.headers.host}`);
 
-        req.on('data', (chunk) => {
-            body += chunk;
+    let name = url.searchParams.get('name');
+
+    const result = student[name];
+
+    if (!result) {
+        res.writeHead(404, {
+            'Content-Type': 'application/json'
         });
 
-        // FIX: JSON.parse ko end event ke andar rakha
-        req.on('end', () => {
-            try {
-                const data = JSON.parse(body);
-                let name = data.name;
-
-                const result = student[name];
-
-                if (!result) {
-                    res.writeHead(404, {
-                        'Content-Type': 'application/json'
-                    });
-
-                    return res.end(JSON.stringify({
-                        message: "Student not found"
-                    }));
-                }
-
-                res.writeHead(200, {
-                    'Content-Type': 'application/json'
-                });
-
-                res.end(JSON.stringify(result));
-
-            }
-            catch (err) {
-                res.writeHead(400, {
-                    'Content-Type': 'application/json'
-                });
-
-                res.end(JSON.stringify({
-                    message: "Invalid JSON data"
-                }));
-            }
-        });
+        return res.end(JSON.stringify({
+            message: "Student not found"
+        }));
     }
+
+    res.writeHead(200, {
+        'Content-Type': 'application/json'
+    });
+
+    res.end(JSON.stringify(result));
+}
+
 
     // FIX: Unknown routes handle kiye
     else {
